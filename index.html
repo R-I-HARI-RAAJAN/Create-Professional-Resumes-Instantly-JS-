@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder | Create Professional Resumes Instantly</title>
+    <meta name="description"
+        content="Build a professional, modern resume in minutes with our free AI-powered Resume Builder. Real-time preview and PDF export included.">
+    <meta name="keywords" content="resume builder, cv maker, professional resume, free resume creator, job application">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>Resume Builder</h1>
+        <button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span>🌙</span> Dark Mode
+        </button>
+    </header>
+
+    <main class="container">
+        <!-- Form Section -->
+        <section id="input-form">
+            <h2><span>👤</span> Personal Information</h2>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="YOUR NAME" autocomplete="name">
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="vvm@example.com" autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="+91912234454" autocomplete="tel">
+            </div>
+
+            <h2><span>🔗</span> Social Links</h2>
+            <div class="form-group">
+                <label for="linkedin">LinkedIn URL</label>
+                <input type="url" id="linkedin" placeholder="https://linkedin.com/in/johndoe">
+            </div>
+            <div class="form-group">
+                <label for="github">GitHub URL</label>
+                <input type="url" id="github" placeholder="https://github.com/johndoe">
+            </div>
+            <div class="form-group">
+                <label for="portfolio">Portfolio URL</label>
+                <input type="url" id="portfolio" placeholder="https://johndoe.com">
+            </div>
+
+            <h2><span>📝</span> Professional Summary</h2>
+            <textarea id="summary" rows="4"
+                placeholder="Craft a compelling summary of your career and skills..."></textarea>
+
+            <h2><span>💼</span> Experience</h2>
+            <div id="experience-container">
+                <!-- Initial entries will be handled by JS or can be empty -->
+            </div>
+            <button onclick="addExperience()" class="add-btn">+ Add Experience</button>
+
+            <h2><span>🎓</span> Education</h2>
+            <div id="education-container"></div>
+            <button onclick="addEducation()" class="add-btn">+ Add Education</button>
+
+            <h2><span>⚡</span> Skills</h2>
+            <div id="skills-container"></div>
+            <button onclick="addSkill()" class="add-btn">+ Add Skill</button>
+
+            <h2><span>🚀</span> Projects</h2>
+            <div id="projects-container"></div>
+            <button onclick="addProject()" class="add-btn">+ Add Project</button>
+
+            <h2><span>📜</span> Certifications</h2>
+            <div id="certifications-container"></div>
+            <button onclick="addCertification()" class="add-btn">+ Add Certification</button>
+
+            <button onclick="generateResume()" class="generate-btn">Generate Resume ✨</button>
+        </section>
+
+        <!-- Preview Section -->
+        <aside id="live-preview" class="preview-section">
+            <h2 style="margin-top: 0;">Live Preview</h2>
+            <div id="preview-content">
+                <p style="text-align: center; color: #64748b; margin-top: 2rem;">Your content will appear here as you
+                    type...</p>
+            </div>
+        </aside>
+
+        <!-- Final Output View -->
+        <article id="resume-output" class="hidden">
+            <header id="resume-header">
+                <h1 id="out-name"></h1>
+                <p><span id="out-email"></span> | <span id="out-phone"></span></p>
+                <div id="out-social-links"></div>
+            </header>
+
+            <section class="section">
+                <h2>Summary</h2>
+                <p id="out-summary"></p>
+            </section>
+
+            <section class="section">
+                <h2>Experience</h2>
+                <div id="out-experience"></div>
+            </section>
+
+            <section class="section">
+                <h2>Education</h2>
+                <div id="out-education"></div>
+            </section>
+
+            <section class="section border-none">
+                <h2>Skills</h2>
+                <ul id="out-skills" style="list-style: none; padding: 0;"></ul>
+            </section>
+
+            <section class="section">
+                <h2>Projects</h2>
+                <div id="out-projects"></div>
+            </section>
+
+            <section class="section">
+                <h2>Certifications</h2>
+                <div id="out-certifications"></div>
+            </section>
+
+            <div class="no-print" style="margin-top: 3rem; display: flex; gap: 1rem;">
+                <button onclick="window.print()" class="print-button">Download PDF 💾</button>
+                <button onclick="resetBuilder()" class="reset-button">← Edit Data</button>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 Professional Resume Builder. Created by Mr.vvm</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
